@@ -23,7 +23,7 @@
 		</p>
 		<div class="mt-8 flex flex-wrap justify-center gap-3">
 			<a href="/dashboard" class="btn btn-primary">Go to dashboard</a>
-			<a href="/" class="btn">Home page</a>
+			<a href="/auth" class="btn">Sign in</a>
 		</div>
 	</div>
 </main>

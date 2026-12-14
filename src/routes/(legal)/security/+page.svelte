@@ -34,12 +34,12 @@
 
 <h2>Are request bodies saved in logs?</h2>
 <p>
-	The application does not write API request bodies to a log. It reads the JSON to handle the call, then drops it. When something fails, the log line is the error message, not the report you sent. The app is hosted on Vercel. Vercel can keep its own platform logs, such as the path and the status code. Stripe’s webhook reads the raw body only to check the signature, and that body is not written to the log.
+	The application does not write API request bodies to a log. It reads the JSON to handle the call, then drops it. When something fails, the log line is the error message, not the report you sent. The app is hosted on Railway. Railway can keep its own platform logs, such as the path and the status code. Stripe’s webhook reads the raw body only to check the signature, and that body is not written to the log.
 </p>
 
 <h2>Which other companies handle the data?</h2>
 <ul>
-	<li><strong>Vercel</strong> hosts the site and the API.</li>
+	<li><strong>Railway</strong> hosts the site and the API.</li>
 	<li><strong>Supabase</strong> hosts the database and the accounts.</li>
 	<li><strong>Stripe</strong> handles card payment for the Sympol plan. Sympol stores the Stripe customer id and subscription id, not the card number.</li>
 	<li><strong>Resend</strong> sends invite and notification email. It receives the address and the message.</li>
@@ -48,6 +48,6 @@
 
 <h2>Who do you contact if something goes wrong?</h2>
 <p>
-	Email <a href="mailto:hello@mintmvp.com">hello@mintmvp.com</a>. That is the same address as the form on the home page. Write if a key leaked, if you want a project removed, or if you think someone read data they should not have.
+	Email <a href="mailto:hello@mintmvp.com">hello@mintmvp.com</a>. Write if a key leaked, if you want a project removed, or if you think someone read data they should not have.
 </p>
 <p>Related: <a href="/privacy">Privacy</a>, <a href="/terms">Terms</a>, <a href="/trust">Trust</a>.</p>

@@ -1,4 +1,4 @@
-// Plan limits. Shown on the landing page, the plan page and the API docs, and enforced by the
+// Plan limits. Shown on billing, docs, and the API, and enforced by the
 // server and the database. Keep the numbers here in step with the migration triggers.
 
 export interface Plan {

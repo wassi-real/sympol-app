@@ -120,7 +120,7 @@
 <div class="docs">
 	<header class="bar">
 		<div class="bar-inner">
-			<a href="/" class="brand">
+			<a href="/auth" class="brand">
 				<img src="/Sympol-logo.png" alt="" width="32" height="32" class="size-8 rounded-[9px]" />
 				<span class="brand-word text-lg">sympol<span>.</span></span>
 			</a>

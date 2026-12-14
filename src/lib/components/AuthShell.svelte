@@ -15,9 +15,9 @@
 
 <main class="flex min-h-dvh flex-col items-center justify-center px-4 py-12 sm:py-16">
 	<a
-		href="/"
+		href="/auth"
 		class="flex animate-fade items-center gap-3.5 no-underline"
-		aria-label="Sympol home"
+		aria-label="Sympol sign in"
 	>
 		<img src="/Sympol-logo.png" alt="" width="48" height="48" class="size-12 rounded-[14px]" />
 		<span class="brand-word text-xl">sympol<span>.</span></span>

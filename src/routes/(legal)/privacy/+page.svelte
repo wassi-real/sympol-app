@@ -18,7 +18,7 @@
 
 <h2>Who else receives it</h2>
 <p>
-	Vercel hosts the app. Supabase hosts the database and accounts. Resend receives an email address when Sympol sends an invite or a notification. Stripe receives the payment. Details are on the <a href="/security">security page</a>.
+	Railway hosts the app. Supabase hosts the database and accounts. Resend receives an email address when Sympol sends an invite or a notification. Stripe receives the payment. Details are on the <a href="/security">security page</a>.
 </p>
 
 <h2>How long it stays</h2>

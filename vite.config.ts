@@ -1,10 +1,10 @@
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-vercel';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-/** Report markdown uses these packages; Vercel route bundles must include them. */
+/** Report markdown uses these packages; keep them in the server bundle. */
 const MARKDOWN_SSR = [
 	'marked',
 	'htmlparser2',
