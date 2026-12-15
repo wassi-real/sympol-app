@@ -31,6 +31,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	if (
+		event.type === 'customer.subscription.created' ||
 		event.type === 'customer.subscription.updated' ||
 		event.type === 'customer.subscription.deleted'
 	) {

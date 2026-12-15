@@ -1,8 +1,9 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { PLANS } from '#lib/plans.ts';
 import { planFor, subscriptionFor } from '#lib/server/billing.ts';
 import { workspaceContext } from '#lib/server/context.ts';
 import { untyped } from '#lib/server/crud.ts';
-import { stripeClient } from '#lib/server/stripe.ts';
+import { billingBlocker, stripeClient } from '#lib/server/stripe.ts';
 import { isMissingTable } from '#lib/server/work.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -24,7 +25,8 @@ export const load: PageServerLoad = async (event) => {
 	return {
 		plan,
 		subscription,
-		stripeReady: Boolean(stripeClient()),
+		stripeReady: billingBlocker() === null,
+		stripeNotice: billingBlocker(),
 		checkout: event.url.searchParams.get('checkout'),
 		usageReady: !isMissingTable(usage.error),
 		usage: (projects.data ?? []).map((project) => ({
@@ -39,8 +41,9 @@ export const load: PageServerLoad = async (event) => {
 export const actions: Actions = {
 	checkout: async (event) => {
 		const { supabase, profile } = workspaceContext(event);
+		const blocked = billingBlocker();
 		const stripe = stripeClient();
-		if (!stripe) return fail(503, { message: 'Billing is not configured yet. The Stripe secret key is missing.' });
+		if (blocked || !stripe) return fail(503, { message: blocked ?? 'Billing is not configured yet.' });
 
 		const current = await subscriptionFor(supabase, profile.id);
 		const origin = event.url.origin;
@@ -55,10 +58,10 @@ export const actions: Actions = {
 					quantity: 1,
 					price_data: {
 						currency: 'usd',
-						unit_amount: 500,
+						unit_amount: PLANS.mint.price * 100,
 						recurring: { interval: 'month' },
 						product_data: {
-							name: 'Sympol',
+							name: PLANS.mint.name,
 							description: 'Unlimited projects and work, and more room for your agents on the API.'
 						}
 					}

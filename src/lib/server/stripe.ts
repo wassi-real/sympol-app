@@ -1,9 +1,24 @@
 import { STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET } from '$app/env/private';
 import Stripe from 'stripe';
 
+/** Why live checkout cannot start, or null when the live key and webhook are set. */
+export function billingBlocker(): string | null {
+	const secret = STRIPE_SECRET_KEY?.trim() ?? '';
+	const webhook = STRIPE_WEBHOOK_SECRET?.trim() ?? '';
+	if (!secret) return 'Add STRIPE_SECRET_KEY. Premium checkout uses a live secret key (sk_live_…).';
+	if (!secret.startsWith('sk_live_')) {
+		return 'STRIPE_SECRET_KEY must be a live key (sk_live_…). Test keys are not used for premium checkout.';
+	}
+	if (!webhook) {
+		return 'Add STRIPE_WEBHOOK_SECRET from the live webhook endpoint pointed at /api/stripe/webhook.';
+	}
+	return null;
+}
+
 export function stripeClient(): Stripe | null {
-	if (!STRIPE_SECRET_KEY) return null;
-	return new Stripe(STRIPE_SECRET_KEY);
+	const secret = STRIPE_SECRET_KEY?.trim() ?? '';
+	if (!secret.startsWith('sk_live_')) return null;
+	return new Stripe(secret);
 }
 
 export function webhookSecret(): string | null {

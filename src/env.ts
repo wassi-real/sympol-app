@@ -45,11 +45,12 @@ export const variables = defineEnvVars({
 		schema: (value) => value?.trim().toLowerCase() === 'true'
 	},
 	STRIPE_SECRET_KEY: {
-		description: 'Optional until billing is used. Stripe secret key. Test mode is fine. Server only.',
+		description: 'Live Stripe secret key (sk_live_…). Server only. Premium checkout refuses test keys.',
 		schema: optional
 	},
 	STRIPE_WEBHOOK_SECRET: {
-		description: 'Optional until billing is used. Stripe webhook signing secret. Server only.',
+		description:
+			'Signing secret for the live webhook pointed at /api/stripe/webhook. Server only.',
 		schema: optional
 	},
 	RESEND_API_KEY: {

@@ -89,12 +89,8 @@
 				<code class="mono">20261120180000_premium_and_mintai.sql</code> in the Supabase SQL editor, then refresh.
 			</p>
 		{/if}
-		{#if !data.stripeReady}
-			<p class="notice mt-6">
-				Add <span class="mono">STRIPE_SECRET_KEY</span> and
-				<span class="mono">STRIPE_WEBHOOK_SECRET</span> to the server environment. A Stripe test key is enough for now.
-				Point the webhook at <span class="mono">/api/stripe/webhook</span>.
-			</p>
+		{#if data.stripeNotice}
+			<p class="notice mt-6">{data.stripeNotice}</p>
 		{/if}
 
 		<div class="mt-7 flex flex-wrap gap-3">
